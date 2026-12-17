@@ -1,0 +1,287 @@
+html:has(.progress-window) {
+  font-size: 15px;
+}
+
+/* Shared task and diagnostics surfaces. Keep logs and text inputs opaque. */
+.task-surface,
+.parallel-workbench {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.task-desk,
+.system-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.task-surface > section,
+.task-surface > details,
+.parallel-workbench :is(.parallel-config, .parallel-projects) {
+  min-width: 0;
+  margin-block: 0;
+  scroll-margin-top: 12px;
+}
+
+.task-surface .section-heading,
+.parallel-workbench .section-heading,
+.task-heading,
+.task-model-summary,
+.execution-model-line,
+.task-jumps {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.task-surface :is(h2, .execution-model-line > span),
+.execution-model-line .link,
+.task-model-summary .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.task-surface :is(.task-continue, .task-composer, .model-management, .agent-opinions),
+.parallel-workbench .parallel-submit {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+}
+
+.task-surface .task-continue .section-heading {
+  margin-bottom: 6px;
+}
+
+.task-heading > span,
+.execution-model-line,
+.task-model-summary {
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.task-model-summary button,
+.execution-model-line .link {
+  min-width: 0;
+  white-space: normal;
+  text-align: left;
+  padding-inline: 0;
+}
+
+.task-guidance {
+  display: grid;
+  gap: 4px;
+  margin: 6px 0 12px;
+}
+
+.task-guidance p,
+.task-surface .model-hint {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.task-jumps {
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  gap: 6px;
+}
+
+.task-jumps button {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: transparent;
+  padding: 5px 8px;
+}
+
+.task-jumps b {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.task-suggestion,
+.task-block-notice {
+  padding: 12px 14px;
+  margin: 10px 0;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
+}
+
+.task-suggestion p {
+  white-space: pre-wrap;
+  margin: 8px 0;
+}
+
+.task-surface .execution-model {
+  display: grid;
+  gap: 7px;
+}
+
+.execution-model .model-controls {
+  margin: 0;
+  grid-template-columns: minmax(0, 1.6fr) minmax(160px, 1fr);
+}
+
+.execution-model .model-controls > label,
+.execution-model .model-controls select,
+.execution-model .model-controls input,
+.parallel-model-row label {
+  min-width: 0;
+}
+
+.task-surface .task-composer .execution-model {
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.task-surface :is(.task-composer, .agent-opinions) > textarea {
+  width: 100%;
+  background: var(--bg-code);
+  padding: 12px;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+
+.task-surface :is(.task-approvals, .task-history, .task-processes),
+.system-desk > section:not(.model-management) {
+  border-top: 1px solid var(--border-default);
+  padding-top: 16px;
+}
+
+.system-desk .system-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+}
+
+.system-banner p {
+  margin: 4px 0 0;
+  color: var(--text-secondary);
+}
+
+.diagnostic-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 4px 0;
+}
+
+.diagnostic-strip > div {
+  border-left: 2px solid var(--border-strong);
+  padding-left: 12px;
+}
+
+.diagnostic-strip dt {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.diagnostic-strip dd {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.system-desk .runtime-facts {
+  display: grid;
+  grid-template-columns: minmax(120px, 25%) minmax(0, 1fr);
+  gap: 8px 14px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.system-desk .runtime-facts dt {
+  color: var(--text-secondary);
+}
+.system-desk .runtime-facts dd {
+  margin: 0;
+}
+.task-surface .execution-item > div {
+  min-width: 0;
+}
+.task-surface .execution-panel {
+  overflow-wrap: anywhere;
+}
+.task-surface .execution-stream {
+  background: var(--bg-code);
+}
+.task-surface .execution-state {
+  font-size: 13px;
+}
+
+.parallel-workbench .parallel-layout {
+  grid-template-columns: minmax(265px, 0.8fr) minmax(320px, 1.2fr);
+  gap: 18px;
+  margin: 16px 0;
+}
+
+.parallel-project-list .parallel-project {
+  padding-inline: 12px;
+  overflow-wrap: anywhere;
+}
+
+.parallel-project:has(input[type="checkbox"]:checked) {
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 var(--accent);
+}
+
+.parallel-workbench .parallel-submit {
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.parallel-workbench .parallel-task {
+  overflow-wrap: anywhere;
+}
+
+.parallel-task .parallel-model-row {
+  grid-template-columns: minmax(0, 1.4fr) minmax(126px, 1fr);
+}
+
+@container (max-width: 650px) {
+  .parallel-workbench .parallel-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .parallel-project-list {
+    max-height: 320px;
+  }
+  .diagnostic-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .task-surface .task-jumps {
+    gap: 2px;
+  }
+  .task-surface .composer-bottom {
+    gap: 10px;
+  }
+  .task-surface .composer-bottom > .primary {
+    margin-left: 0;
+  }
+}
+
+@container (max-width: 460px) {
+  .execution-model .model-controls,
+  .parallel-task .parallel-model-row,
+  .system-desk .runtime-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .task-surface .section-heading {
+    align-items: start;
+  }
+  .task-surface :is(.task-continue, .task-composer, .model-management, .agent-opinions) {
+    padding: 12px;
+  }
+}

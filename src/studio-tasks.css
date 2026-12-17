@@ -1,0 +1,450 @@
+/* The task pane shares one live Agent session in split and expanded layouts. */
+.studio-task-pane .task-desk {
+  --inset: clamp(12px, 1.25vw, 20px);
+  height: 100%;
+  width: min(100%, 900px);
+  min-height: 0;
+  margin-inline: auto;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0;
+  background: var(--bg-surface);
+  overflow-wrap: anywhere;
+}
+
+.task-desk .task-continue {
+  padding: 12px var(--inset) 8px;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.task-continue .task-heading {
+  gap: 4px 12px;
+}
+.task-continue .task-heading h1 {
+  font-size: 17px;
+}
+.task-desk .task-continue .task-history-jump {
+  padding: 0;
+  min-height: 20px;
+  color: var(--text-muted);
+}
+.task-desk .task-continue .task-history-jump:hover:not(:disabled) {
+  color: var(--accent);
+}
+.task-continue .task-heading > span,
+.task-desk .task-composer .tiny {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.task-desk .button-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.task-desk .task-continue button,
+.task-desk .task-settings :is(button, select, input),
+.task-desk .draft-materials button {
+  min-height: 32px;
+  padding: 4px 8px;
+  font-size: 12px;
+  gap: 4px;
+  border-radius: 6px;
+  box-shadow: none;
+}
+.task-desk .resume-button:enabled {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+.task-desk .task-jumps {
+  border: 0;
+  padding: 0;
+  gap: 4px;
+}
+.task-desk .task-jumps button {
+  min-width: 32px;
+  padding-inline: 6px;
+}
+.task-jumps button:nth-child(4) {
+  margin-inline-start: auto;
+}
+.task-jumps :is(button.task-pending, button[aria-expanded="true"]) {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.task-jumps button.task-pending b {
+  color: inherit;
+}
+#task-guidance {
+  max-height: 16vh;
+  overflow-y: auto;
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: var(--bg-surface-2);
+  border-radius: 6px;
+}
+
+/* Only the transcript, reviews and detailed event stream scroll. */
+.task-stream {
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px var(--inset) 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  scroll-padding-block: 12px;
+}
+.task-stream > * {
+  flex: none;
+  min-width: 0;
+  margin-block: 0;
+}
+.task-stream :is(.conversation-panel, .execution-panel, .agent-opinions, .pending-questions) {
+  padding: 0;
+  background: none;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+}
+.task-stream .conversation-panel > summary {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 500;
+  width: fit-content;
+}
+.task-stream .conversation-panel > summary:hover {
+  color: var(--text-primary);
+}
+.task-stream .conversation-turn.current-turn {
+  padding: 0;
+  border: 0;
+}
+.task-stream .conversation-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 4px 8px;
+  font: 12px var(--font-sans);
+}
+.task-stream .conversation-meta strong,
+.task-welcome h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-primary);
+  font-size: 14px;
+}
+.task-stream .conversation-meta svg,
+.task-welcome svg {
+  color: var(--accent);
+}
+.task-stream .conversation-meta .status {
+  margin-inline-start: auto;
+}
+.task-stream .chat-message {
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+}
+.task-stream .chat-message p,
+.task-welcome p {
+  font-size: 14px;
+  line-height: 1.75;
+  margin-top: 8px;
+}
+.task-stream .user-message {
+  width: fit-content;
+  max-width: 90%;
+  margin: 0 0 20px auto;
+  border-radius: 12px 12px 2px 12px;
+  padding: 10px 14px;
+  background: var(--bg-surface-3);
+}
+.task-stream .user-message p {
+  margin: 0;
+}
+.task-stream .conversation-list .user-message {
+  margin-top: 12px;
+}
+.task-stream .task-pending {
+  border: none;
+  border-left: 2px solid var(--accent);
+  padding: 12px;
+  background: var(--bg-surface-2);
+}
+.task-stream .task-pending h2 {
+  color: var(--accent);
+}
+.task-stream .section-heading {
+  margin-bottom: 8px;
+  align-items: center;
+}
+.task-stream h2 {
+  font-size: 14px;
+}
+.task-stream :is(.task-feedback, .task-clear, .logs-section) {
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+.task-stream .task-feedback summary {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.task-stream .task-feedback[open] > summary {
+  margin-bottom: 12px;
+}
+.task-stream .task-feedback summary:hover {
+  color: var(--text-primary);
+}
+.task-stream > .execution-panel {
+  order: 1;
+}
+.task-stream.active-run > .execution-panel,
+.task-stream > .execution-panel:has(.connection-error-text) {
+  order: -2;
+}
+.task-stream.active-run > .task-feedback {
+  order: -1;
+}
+.task-stream :is(.task-clear, .task-processes, .task-history) {
+  order: 2;
+}
+.task-stream .agent-opinions p + p {
+  margin-top: 4px;
+}
+.task-stream .progress-summary-footer,
+.task-stream .log-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.task-stream
+  :is(.search-field, .approval, .execution-caption > span, .live-opinion-records, .blockers > div) {
+  min-width: 0;
+}
+.task-stream :is(.approval, .empty, .pause-confirmation) {
+  padding: 12px;
+  border-radius: 8px;
+}
+.task-stream .approval dl {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+}
+.task-stream .approval dd {
+  margin: 0 0 8px;
+}
+.task-stream .approval dt {
+  color: var(--text-muted);
+}
+.task-stream .execution-stream {
+  max-height: 32vh;
+}
+.task-stream .execution-caption,
+.task-stream .execution-footer {
+  gap: 8px;
+}
+
+/* Keep the editor, model and explicit authorization in view above the window edge. */
+.task-desk .task-composer {
+  margin: 8px var(--inset) var(--inset);
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-default);
+  border-radius: 12px;
+  padding: 12px;
+  max-height: min(48vh, 410px);
+  overflow: auto;
+}
+.task-desk .task-composer > .section-heading {
+  align-items: center;
+  margin: 0;
+}
+.task-desk .task-composer > .section-heading h2 {
+  font-size: 13px;
+}
+.task-desk .task-composer .mono {
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+.task-composer .draft-materials {
+  max-height: 12vh;
+  overflow: auto;
+}
+.task-composer .draft-materials ul {
+  list-style: none;
+  margin: 4px 0;
+  padding: 0;
+}
+.task-composer .draft-materials .button-row {
+  justify-content: space-between;
+}
+.task-desk .task-composer > textarea {
+  display: block;
+  margin: 4px 0 8px;
+  padding: 6px 0;
+  border: none;
+  background: transparent;
+  border-radius: 4px;
+  height: clamp(64px, 8vh, 100px);
+  min-height: 56px;
+  max-height: 16vh;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.task-desk .task-composer > textarea:focus {
+  outline: none;
+}
+.task-desk .task-composer:has(> textarea:focus) {
+  border-color: var(--accent);
+}
+.task-settings {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.task-settings .settings-toggle {
+  grid-column: 2 / -1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  justify-content: start;
+}
+.task-settings .settings-toggle + .execution-model {
+  grid-column: 1 / 3;
+}
+.task-settings .attachment-action {
+  display: grid;
+  text-align: center;
+}
+.task-settings .attachment-action button {
+  padding: 0;
+}
+.task-desk .task-settings .execution-model {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  border: none;
+  gap: 4px;
+}
+.task-desk .task-settings .model-controls {
+  grid-template-columns: minmax(0, 1.75fr) minmax(68px, 1fr);
+  gap: 4px;
+}
+.task-desk .task-settings :is(select, input, .attachment-action button) {
+  color: var(--text-secondary);
+  background: var(--bg-surface);
+  border-color: transparent;
+  padding-inline: 4px;
+}
+.task-desk .task-settings :is(select, input, .attachment-action button):hover {
+  border-color: var(--border-strong);
+}
+.task-desk .task-settings .execution-model-line {
+  gap: 4px;
+}
+.task-desk .task-settings .execution-model-line button {
+  padding: 0;
+  min-height: 24px;
+}
+.task-timeout {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+}
+.task-timeout input {
+  width: 62px;
+}
+.task-desk .task-settings input[aria-invalid="true"] {
+  border-color: var(--status-bad);
+}
+.task-settings :is(.execution-model-line, .model-hint):empty {
+  display: none;
+}
+.task-desk .composer-bottom {
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+.task-desk .composer-bottom .check {
+  min-width: 0;
+  line-height: 1.4;
+  gap: 4px;
+  font-size: 12px;
+}
+.task-desk .composer-bottom input {
+  margin: 0;
+  flex-shrink: 0;
+}
+.task-desk .composer-bottom button.primary {
+  min-height: 34px;
+  margin-left: auto;
+  padding-inline: 12px;
+}
+.task-budget {
+  margin: 4px 0 0;
+}
+@container (max-width: 580px) {
+  .task-stream .question-table :is(tbody, tr, td) {
+    display: block;
+    width: 100% !important;
+    padding: 4px 0;
+    border: 0;
+  }
+  .task-stream .question-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .task-stream .question-table tr + tr {
+    border-top: 1px solid var(--border-default);
+    margin-top: 8px;
+  }
+  .task-stream .log-tools .check {
+    width: 100%;
+  }
+  .task-desk .task-continue .section-heading {
+    gap: 8px;
+  }
+  .task-desk .task-continue .button-row {
+    gap: 4px;
+  }
+  .task-desk .task-composer {
+    padding: 10px;
+  }
+  .task-desk .task-jumps {
+    gap: 2px;
+  }
+}
+@container (max-width: 455px) {
+  .task-desk .task-continue .task-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .task-desk .task-timeout svg {
+    display: none;
+  }
+  .task-desk .task-settings {
+    gap: 4px;
+  }
+}
+@media (max-height: 780px) {
+  .task-stream {
+    gap: 12px;
+  }
+  .task-stream .user-message {
+    padding: 8px 12px;
+    margin-bottom: 12px;
+  }
+  .task-desk .task-composer > textarea {
+    height: 56px;
+  }
+}

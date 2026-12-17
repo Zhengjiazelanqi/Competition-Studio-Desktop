@@ -1,0 +1,460 @@
+/* Competition Studio 3 · Shared workstation frame, including secondary tools. */
+:root {
+  --rail-width: 60px;
+  --library-width: clamp(224px, 16vw, 276px);
+  --top-height: 56px;
+  --stage-swatch: #dcdcdc;
+}
+:root[data-theme="warm"] {
+  --stage-swatch: #eeeae4;
+}
+:root .app-shell {
+  font-variant-numeric: tabular-nums;
+}
+.app-shell .sidebar {
+  position: relative;
+  z-index: 14;
+  width: var(--rail-width);
+  padding: 0 8px 12px;
+  align-items: center;
+  background: linear-gradient(180deg, var(--bg-sidebar) 76%, var(--bg-code));
+  box-shadow: none;
+  border-right: 1px solid var(--border-subtle);
+}
+.app-shell .studio-brand {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: var(--top-height);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--accent);
+}
+.app-shell .studio-brand:hover:not(:disabled) {
+  background: none;
+  color: var(--accent-hover);
+}
+.app-shell .sidebar nav {
+  display: grid;
+  gap: 8px;
+  padding: 12px 0;
+}
+.sidebar nav .nav-item,
+.app-shell .model-entry,
+.app-shell .workspace-progress-toggle {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  width: 38px;
+  min-height: 38px;
+  height: 38px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  background: none;
+  box-shadow: none;
+}
+.app-shell .sidebar nav .nav-item.selected,
+.app-shell .sidebar nav .nav-item.selected:hover {
+  color: var(--primary-fg);
+  background: var(--primary-bg);
+  border-color: transparent;
+  box-shadow: var(--highlight-top);
+}
+:root[data-theme="warm"] .sidebar nav .nav-item.selected {
+  background: var(--bg-surface-2);
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+.sidebar nav .nav-item svg {
+  color: inherit;
+}
+.sidebar nav .nav-item:hover:not(.selected),
+.app-shell .model-entry:hover:not(:disabled),
+.app-shell .workspace-progress-toggle:hover:not(:disabled) {
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+  border-color: transparent;
+}
+.sidebar nav .nav-item:is(:hover, :focus-visible)::after {
+  content: attr(data-label);
+  position: absolute;
+  left: calc(100% + 12px);
+  z-index: 30;
+  background: var(--bg-surface-2);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-md);
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-size: 12px;
+  pointer-events: none;
+}
+.visually-hidden,
+.sidebar .nav-label,
+.sidebar .model-entry span,
+.sidebar .workspace-progress-toggle span {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.app-shell .sidebar-bottom {
+  padding: 8px 0 0;
+  border-top: 1px solid var(--border-subtle);
+}
+.app-shell .workspace-progress-dock {
+  margin: 0;
+}
+.app-shell .model-entry {
+  margin-top: 8px;
+}
+.app-shell .overview-progress {
+  bottom: 0;
+  left: calc(100% + 14px);
+}
+.app-shell .toolbar {
+  height: var(--top-height);
+  padding: 0 16px 0 0;
+  gap: 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  box-shadow: none;
+}
+.studio-wordmark {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: var(--library-width);
+  flex: none;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  border-right: 1px solid var(--border-subtle);
+}
+.studio-wordmark b {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+.app-shell .project-picker {
+  padding-left: 8px;
+  margin-right: auto;
+  border: 0;
+  max-width: min(26vw, 440px);
+}
+.app-shell .project-picker select {
+  font-size: 13px;
+  max-width: none;
+  padding-right: 6px;
+}
+.app-shell .project-picker:focus-within {
+  outline: 1px solid var(--accent);
+}
+.toolbar .page-heading,
+.studio-modes {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.studio-modes {
+  padding: 3px;
+  gap: 2px;
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: 7px;
+}
+.studio-modes button {
+  min-height: 28px;
+  color: var(--text-muted);
+  background: none;
+  border: 0;
+  box-shadow: none;
+  font-size: 12px;
+  padding: 4px 12px;
+  gap: 6px;
+  border-radius: 4px;
+}
+.studio-modes [aria-pressed="true"] {
+  color: var(--text-primary);
+  background: var(--bg-surface-3);
+  box-shadow: var(--highlight-top);
+}
+.toolbar .theme-toggle span {
+  display: none;
+}
+.toolbar .theme-toggle,
+.toolbar .icon-button,
+.toolbar .page-heading button.primary {
+  margin: 0;
+  min-height: 32px;
+  min-width: 32px;
+  width: 32px;
+  padding: 0;
+}
+.app-shell .toolbar .icon-button[aria-pressed="true"] {
+  background: transparent;
+  color: var(--text-secondary);
+}
+.toolbar .language-toggle {
+  padding-inline: 8px;
+}
+.app-shell .toolbar .top-search {
+  width: clamp(152px, 19vw, 304px);
+  height: 34px;
+}
+.toolbar .page-heading button.primary {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: none;
+  border: 1px solid transparent;
+}
+.toolbar .page-heading button.primary:hover:not(:disabled) {
+  background: var(--bg-surface-3);
+  border-color: var(--accent-border);
+}
+.app-shell .toolbar .page-heading h1 {
+  font-size: 13px;
+}
+.app-shell footer .runtime-note {
+  width: auto;
+  padding: 0;
+  gap: 8px;
+}
+.app-shell footer .runtime-note span {
+  margin-left: 0;
+}
+:where(.app-shell) h1,
+:where(.app-shell) h2,
+:where(.app-shell) h3 {
+  text-wrap: balance;
+}
+.app-shell main:not(.studio-main) {
+  padding: 24px clamp(20px, 2vw, 36px) 0;
+}
+.app-shell main:not(.studio-main) > .page-heading {
+  margin-bottom: 20px;
+}
+.app-shell main:not(.studio-main) > .page-heading h1 {
+  font-size: 22px;
+  font-weight: 600;
+}
+.app-shell .inspector {
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border-subtle);
+}
+.app-shell .inspector .inspector-title h2 {
+  font-size: 14px;
+}
+.app-shell .inspector-section {
+  padding-block: 14px;
+}
+.app-shell .queue-metrics {
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+.app-shell .queue-metrics button {
+  background: none;
+}
+.app-shell .queue-metrics button[aria-pressed="true"] {
+  background: var(--accent-soft);
+}
+.app-shell .queue-metrics button:hover:not(:disabled) {
+  background: var(--bg-surface-2);
+}
+.app-shell .queue-metrics strong {
+  font-size: 24px;
+}
+.app-shell .queue-metrics .metric-label {
+  font-size: 13px;
+}
+.app-shell .project-tabs,
+.app-shell .creative-tools,
+.app-shell .board-tabs {
+  display: flex;
+  gap: 4px 8px;
+  flex-wrap: wrap;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--border-default);
+  border-radius: 0;
+  box-shadow: none;
+}
+.app-shell :is(.project-tabs, .creative-tools, .board-tabs) button {
+  font-size: 13px;
+  padding: 8px 10px 10px;
+  color: var(--text-secondary);
+  border-radius: 0;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+}
+.app-shell :is(.project-tabs, .creative-tools, .board-tabs) button:is(.active, [aria-pressed="true"]) {
+  color: var(--accent);
+  border-color: transparent;
+  box-shadow: inset 0 -2px var(--accent);
+  background: none;
+}
+.app-shell .creative-workspace .creative-panel,
+.app-shell .system-desk > section,
+.app-shell .parallel-workbench .parallel-config {
+  border-radius: var(--radius-lg);
+  box-shadow: none;
+}
+.app-shell .creative-workspace .image-tile {
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+.app-shell .system-banner {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+.app-shell .system-banner h2 {
+  font-size: 16px;
+}
+.app-shell :is(.modal, .user-action-dialog, .overview-progress),
+dialog[open] {
+  border-radius: 12px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-lg);
+}
+.modal-backdrop,
+dialog::backdrop {
+  background: var(--bg-scrim);
+  backdrop-filter: blur(6px);
+}
+.app-shell .modal-heading h2 {
+  font-size: 18px;
+}
+.app-shell .modal-actions {
+  border-top: 1px solid var(--border-subtle);
+}
+.app-shell .modal :is(input, select, textarea) {
+  border-radius: var(--radius-sm);
+}
+html:has(.progress-window) body {
+  background: var(--bg-canvas);
+}
+main.progress-window {
+  padding: 20px;
+  max-width: 1360px;
+  overflow: visible;
+}
+main.progress-window > header {
+  border-bottom: 1px solid var(--border-default);
+  padding-bottom: 16px;
+  align-items: center;
+  gap: 16px;
+}
+main.progress-window > header div {
+  min-width: 0;
+}
+main.progress-window > header h1 {
+  font-size: 19px;
+  font-weight: 600;
+}
+main.progress-window > header h1::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 16px;
+  background: var(--accent);
+  margin-right: 10px;
+  border-radius: 1px;
+}
+main.progress-window > header p {
+  margin: 4px 0 0;
+}
+main.progress-window > header > span {
+  color: var(--text-muted);
+  font-size: 12px;
+  flex: none;
+}
+main.progress-window .execution-stream {
+  border-radius: var(--radius-md);
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+}
+@media (max-width: 1290px) {
+  :root {
+    --library-width: 204px;
+    --rail-width: 54px;
+    --top-height: 52px;
+  }
+  .app-shell .toolbar {
+    gap: 4px;
+    padding-right: 10px;
+  }
+  .app-shell .toolbar .top-search {
+    width: 158px;
+  }
+  .app-shell .toolbar .top-search kbd {
+    display: none;
+  }
+  .studio-wordmark {
+    padding: 0 16px;
+    font-size: 14px;
+  }
+  .app-shell .project-picker {
+    min-width: 90px;
+    padding-left: 4px;
+  }
+  .studio-modes button {
+    padding-inline: 8px;
+  }
+  .toolbar .language-toggle {
+    padding-inline: 6px;
+  }
+  .app-shell .bar-rule {
+    margin-inline: 2px;
+  }
+}
+@media (max-width: 1150px) {
+  :root {
+    --library-width: 184px;
+  }
+  .studio-modes button svg {
+    display: none;
+  }
+  .app-shell .toolbar .top-search {
+    width: 144px;
+    min-width: 100px;
+  }
+  .app-shell .studio-wordmark {
+    font-size: 13px;
+    padding: 0 12px;
+  }
+}
+@media (max-width: 720px) {
+  main.progress-window {
+    padding: 16px;
+  }
+  main.progress-window > header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+  main.progress-window .section-heading {
+    gap: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell *,
+  main.progress-window * {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+}

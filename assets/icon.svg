@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Competition Studio — Folded Trophy</title>
+  <defs>
+    <linearGradient id="navy" x2="0.55" y2="1">
+      <stop stop-color="#173765"/>
+      <stop offset="1" stop-color="#081633"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="496" height="496" rx="116" fill="url(#navy)"/>
+  <path fill="#4fe9bf" d="M77 136h96l9 37h-52l22 52 61 34 9 44-97-54z"/>
+  <path fill="#23bbaa" d="M435 136h-96l-9 37h52l-22 52-61 34-9 44 97-54z"/>
+  <path fill="#4fe9bf" d="M226 292h60l-11 78 53 15 14 32H170l14-32 53-15z"/>
+  <path fill="#13988f" d="M256 306l30-14-11 78 53 15-72 9z"/>
+  <path fill="#b9ffe4" d="M184 385h144l14 32H170z"/>
+  <path fill="#65f6cc" stroke="#10254a" stroke-width="12" stroke-linejoin="round" d="M142 99h228l-33 157-81 78-81-78z"/>
+  <path fill="#c8ffed" d="M142 99h228L256 208z"/>
+  <path fill="#27c4ac" d="M370 99l-33 157-81 78V208z"/>
+  <path fill="#109e98" d="M256 208l81 48-81 78z"/>
+  <path fill="#45e3b6" d="M175 256l81-48v126z"/>
+</svg>

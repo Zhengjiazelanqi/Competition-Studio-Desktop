@@ -1,0 +1,67 @@
+{
+  "name": "competition-studio-desktop",
+  "version": "4.0.0",
+  "private": true,
+  "description": "Local desktop control center for Competition Studio Agent",
+  "author": "Competition Studio",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "npm run build && electron .",
+    "build": "tsc -p tsconfig.json && vite build && tsc -p tsconfig.electron.json",
+    "start": "electron .",
+    "test": "python -B -m unittest discover -s tests -v",
+    "dist": "npm run build && electron-builder --win --dir"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "pdfjs-dist": "^6.2.108",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "electron": "^42.0.0",
+    "electron-builder": "^26.0.0",
+    "prettier": "^3.9.10",
+    "typescript": "^5.9.0",
+    "vite": "^7.2.0"
+  },
+  "build": {
+    "appId": "studio.competition.desktop",
+    "productName": "Competition Studio",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "!dist-electron/theme-smoke.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "backend",
+        "to": "backend",
+        "filter": [
+          "*.py",
+          "parallel_tasks.json",
+          "image_benchmarks.json",
+          "image_ocr.ps1"
+        ]
+      },
+      {
+        "from": "assets",
+        "to": "assets"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "signExecutable": false,
+      "icon": "assets/icon.ico"
+    }
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

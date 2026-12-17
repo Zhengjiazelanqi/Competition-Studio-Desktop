@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "product": "Portable work light with a rectangular lamp head, a U-shaped bracket, two visible side pivots, and a flat rectangular battery base",
+  "cases": [
+    {
+      "id": "concept-01",
+      "task": "concept",
+      "operation": "generate",
+      "size": "1536x1024",
+      "prompt": "Create a single industrial-design concept image for a portable work light. Show a rectangular lamp head with one diffuser, a U-shaped bracket with two visible side pivots, and a flat rectangular battery base. Show the product alone at three-quarter view against a neutral background. Keep the outline legible and the pivots physically plausible. No text or logos.",
+      "reference": "none",
+      "criteria": ["composition", "defects"]
+    },
+    {
+      "id": "hero-01",
+      "task": "hero",
+      "operation": "generate",
+      "size": "1536x1024",
+      "prompt": "Render a portable work light as a studio product photograph. Use a rectangular lamp head with an opal diffuser, a dark charcoal U-shaped aluminum bracket, two black side pivots, and a matte flat rectangular battery base. Show a three-quarter front view from slightly above, with one broad softbox and a plausible contact shadow on a warm gray surface. No text or logos.",
+      "reference": "none",
+      "criteria": ["cmf", "perspective", "composition", "defects"]
+    },
+    {
+      "id": "cmf-01",
+      "revision": 2,
+      "task": "cmf",
+      "operation": "edit",
+      "size": "1536x1024",
+      "prompt": "Change only the U-shaped bracket from charcoal to muted orange powder-coated aluminum. Preserve the battery base, rectangular lamp head, diffuser, both pivots, product silhouette, camera, contact shadow and background.",
+      "reference": "confirmed_product_image",
+      "criteria": ["cmf", "geometry", "parts"]
+    },
+    {
+      "id": "geometry-01",
+      "revision": 2,
+      "task": "geometry",
+      "operation": "edit",
+      "size": "1536x1024",
+      "prompt": "Replace only the background with an even light gray studio backdrop. Preserve the complete work light, both pivots, contact points, all dimensions and the camera angle. Keep the output aligned with the supplied reference.",
+      "reference": "confirmed_product_image",
+      "criteria": ["geometry", "parts", "perspective"]
+    },
+    {
+      "id": "local-edit-01",
+      "revision": 2,
+      "task": "local_edit",
+      "operation": "mask_edit",
+      "size": "1536x1024",
+      "prompt": "Within the supplied mask, change only the small battery indicator from unlit to a dim green light. Preserve the frame, all product parts and every unmasked area.",
+      "reference": "confirmed_product_image",
+      "mask": "approved_indicator_region_mask",
+      "criteria": ["geometry", "parts", "defects"]
+    },
+    {
+      "id": "board-asset-01",
+      "task": "board_asset",
+      "operation": "generate",
+      "size": "1536x1024",
+      "prompt": "Create a supporting competition-board image of a portable work light on a workbench in a clean repair studio. Place the product in the left third and preserve quiet space on the right for later cropping. Keep the rectangular lamp head, U-shaped bracket, two side pivots and rectangular base clearly legible. No captions, labels or lettering.",
+      "reference": "none",
+      "criteria": ["composition", "defects"]
+    },
+    {
+      "id": "board-complex-01",
+      "revision": 2,
+      "task": "board_complex",
+      "operation": "generate",
+      "size": "1024x1536",
+      "prompt": "Make an unlettered industrial-product competition-board composition study for a portable work light. Every product image must depict the same portable work light: one rectangular LED lamp head with a single opal diffuser, a U-shaped bracket with two visible side pivots, and a flat rectangular battery base. Use a dominant three-quarter studio hero of this work light in the upper third. In the middle place two aligned supporting image areas: the same work light on a repair workbench, and a close-up of its side pivot and bracket. Keep the product shape and colors consistent between panels. Reserve a clean empty band at the bottom for technical diagrams to be added later. Maintain a consistent grid and clear reading order. Leave all headings, captions and annotation areas blank.",
+      "reference": "none",
+      "criteria": ["composition", "defects", "text"]
+    }
+  ]
+}

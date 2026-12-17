@@ -1,0 +1,434 @@
+/* The stage belongs to the artwork. Keep the film strip and tools at natural size. */
+.b-art {
+  --stage-base: #26292d;
+  --stage-dot: #ffffff1c;
+  --stage-tool: #191b1f;
+  --stage-pick: #3065db;
+  --stage-thumb: #34373e;
+  container: stage / size;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 13px;
+}
+[data-theme="warm"] .b-art {
+  --stage-base: var(--bg-canvas);
+  --stage-dot: #3a372f24;
+  --stage-tool: var(--bg-surface);
+  --stage-pick: var(--accent);
+  --stage-thumb: var(--bg-surface-2);
+}
+.b-art button {
+  padding: 0;
+  min-height: 32px;
+  min-width: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+}
+.b-art button:hover:not(:disabled) {
+  background: var(--bg-surface-3);
+}
+.b-art button:active:not(:disabled) {
+  transform: none;
+}
+.b-canvas {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  background-color: var(--stage-base);
+}
+.b-canvas.grid-on,
+.b-canvas.grid-on[data-compare="overlay"] [data-side="B"] .b-window {
+  background-image: radial-gradient(circle, var(--stage-dot) 1px, transparent 1px);
+  background-position: center;
+  background-size: 20px 20px;
+}
+.b-zone,
+.b-window {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+.b-zone {
+  overflow: clip;
+  touch-action: none;
+  user-select: none;
+  color: var(--text-muted);
+}
+.b-window {
+  container-type: size;
+  padding: clamp(52px, 7%, 68px) 4% clamp(76px, 10%, 96px);
+}
+.b-canvas[data-compare="split"] [data-side="A"] {
+  right: 50%;
+}
+.b-canvas[data-compare="split"] [data-side="B"] {
+  left: 50%;
+}
+.b-canvas[data-compare="split"]::after {
+  content: "";
+  position: absolute;
+  background: var(--border-default);
+  inset: 56px auto 72px 50%;
+  width: 1px;
+  pointer-events: none;
+}
+.b-canvas[data-compare="overlay"] [data-side="B"] {
+  pointer-events: none;
+}
+.b-canvas[data-compare="overlay"] [data-side="B"] .b-window {
+  background-color: var(--stage-base);
+}
+.b-canvas[data-compare="overlay"] .b-missing {
+  pointer-events: auto;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--stage-tool);
+}
+.b-canvas[data-tool="region"] [data-side="A"] .b-object {
+  cursor: crosshair;
+}
+.b-overlay-box {
+  z-index: 1;
+  pointer-events: none;
+}
+.b-region-anchor,
+.b-object,
+.b-art .main-image,
+.b-region-fit,
+.b-art .main-image img {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: block;
+}
+.b-region-anchor,
+.b-object {
+  position: relative;
+  height: auto;
+}
+.b-region {
+  position: absolute;
+  outline: 2px solid #3471ec;
+  box-shadow:
+    0 0 0 3px #fff,
+    inset 0 0 0 1px #fff;
+}
+.b-art .main-image,
+.b-region-fit {
+  position: absolute;
+  inset: 0;
+}
+.b-art .main-image {
+  min-height: 0;
+  border-radius: 0;
+  transition: none;
+  cursor: zoom-in;
+}
+.b-art .main-image:hover:not(:disabled) {
+  background: transparent;
+}
+.b-art .main-image img {
+  object-fit: contain;
+  pointer-events: none;
+}
+.b-art .main-image:disabled {
+  pointer-events: none;
+  opacity: 1;
+}
+.b-canvas.move-on .b-zone {
+  cursor: grab;
+}
+.b-canvas.move-on .b-zone:active {
+  cursor: grabbing;
+}
+.b-missing {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-direction: column;
+}
+.b-missing button {
+  padding: 0 12px;
+  background: var(--stage-tool);
+  color: var(--text-primary);
+}
+.b-canvas-title,
+.b-art .b-large {
+  position: absolute;
+  top: 16px;
+  z-index: 2;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  background: var(--stage-tool);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.b-canvas-title {
+  left: 16px;
+  max-width: calc(100% - 84px);
+  padding-inline: 12px;
+}
+.b-canvas-title span,
+.b-film .frame small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.b-art .b-large {
+  right: 16px;
+  width: 34px;
+}
+.b-controls {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 11px;
+  border: 1px solid var(--border-default);
+  background: var(--stage-tool);
+  padding: 4px;
+  box-shadow: var(--shadow-md);
+}
+.b-controls button,
+.b-film-caption button {
+  width: 34px;
+}
+.b-controls button[aria-pressed="true"] {
+  background: var(--stage-pick);
+  color: white;
+}
+.b-controls button[aria-pressed="true"]:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--stage-pick) 88%, black);
+}
+.b-controls svg {
+  width: 17px;
+  height: 17px;
+}
+.b-controls i {
+  width: 1px;
+  height: 18px;
+  margin-inline: 4px;
+  background: var(--border-default);
+}
+.b-controls .b-scale {
+  width: 48px;
+  font-variant-numeric: tabular-nums;
+}
+.b-comparison {
+  position: absolute;
+  z-index: 2;
+  inset: 12px 16px auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.b-side-name,
+.b-modes,
+.b-opacity {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.b-side-name,
+.b-modes {
+  max-width: 100%;
+  min-width: 0;
+  border-radius: var(--radius-sm);
+  background: var(--stage-tool);
+  box-shadow: var(--shadow-sm);
+}
+.b-side-name {
+  height: 32px;
+  padding: 0 10px;
+  justify-self: start;
+}
+.b-side-name:last-child {
+  justify-self: end;
+}
+.b-side-name strong {
+  color: var(--accent);
+}
+.b-side-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.b-modes {
+  padding: 2px;
+  gap: 2px;
+}
+.b-modes button {
+  padding: 0 8px;
+  gap: 4px;
+  min-height: 28px;
+  border-radius: var(--radius-xs);
+}
+.b-modes [aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.b-opacity {
+  padding: 0 8px;
+  font-variant-numeric: tabular-nums;
+}
+.b-opacity span {
+  width: 48px;
+  text-align: right;
+}
+.b-opacity input {
+  padding: 0;
+  margin: 0;
+  accent-color: var(--accent);
+  width: clamp(48px, 12cqw, 120px);
+  cursor: ew-resize;
+}
+.b-film {
+  padding: 16px 24px 20px;
+  border-top: 1px solid var(--bg-canvas);
+}
+.b-film-caption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.b-film-caption span,
+.b-film-caption button,
+.b-film .frame small {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.b-film-caption .b-browse {
+  margin-left: auto;
+  width: auto;
+  padding-inline: 4px;
+}
+.b-film .frames {
+  margin-top: 16px;
+  gap: 16px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.b-film .frame {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+  text-align: left;
+}
+.b-film .frame-image {
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  height: clamp(54px, 10cqh, 104px);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  background: var(--stage-thumb);
+  overflow: clip;
+}
+.b-film .frame-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.b-film .frame:hover:not(:disabled) {
+  background: transparent;
+}
+.b-film .frame:hover .frame-image {
+  box-shadow: 0 0 0 2px var(--border-strong);
+}
+.b-film .frame[aria-pressed="true"] .frame-image {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.b-film .frame[aria-pressed="true"] small,
+.b-film .frame:hover small {
+  color: var(--accent);
+}
+@container stage (width < 620px) or (height < 720px) {
+  .b-film {
+    padding: 8px 16px 12px;
+  }
+  .b-film .frames {
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .b-controls {
+    bottom: 12px;
+  }
+  .b-window {
+    padding-block: 52px 64px;
+  }
+}
+@container stage (width < 580px) {
+  .b-comparison {
+    inset-inline: 8px;
+    gap: 4px;
+  }
+  .b-modes button span {
+    display: none;
+  }
+  .b-side-name {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+}
+@container stage (width < 424px) {
+  .b-film .frames {
+    gap: 8px;
+  }
+  .b-controls {
+    gap: 0;
+  }
+  .b-controls button {
+    width: min(32px, 8.5cqw);
+  }
+  .b-controls .b-scale {
+    width: 44px;
+  }
+  .b-controls i {
+    margin-inline: 2px;
+  }
+}
+@container stage (width < 340px) {
+  .b-side-name span,
+  .b-controls i {
+    display: none;
+  }
+  .b-opacity {
+    gap: 0;
+    padding-inline: 4px;
+  }
+}
+@container stage (height < 500px) {
+  .b-film .frames {
+    margin-top: 4px;
+  }
+  .b-film .frame-image {
+    height: 40px;
+  }
+}
